@@ -1,0 +1,182 @@
+#night-dialog {
+  width: min(850px, calc(100% - 24px));
+  max-height: 92dvh;
+  border: 1px solid #79694e;
+  border-radius: 16px;
+  padding: 0;
+  color: #f8e9ce;
+  background: #181b28;
+  color-scheme: dark;
+}
+#night-dialog::backdrop { background: #080914e8; }
+#night-dialog :focus-visible { outline: 2px solid #eacb93; }
+#night-dialog h2, #night-dialog h3, #night-dialog h4, #night-dialog p { margin: 0; }
+#night-dialog h2 { font-size: clamp(25px, 6vw, 42px); }
+.night-hero {
+  padding: clamp(16px, 4vw, 30px);
+  background:
+    radial-gradient(circle at 85% 23%, #efd3a5 0 15px, transparent 16px),
+    radial-gradient(ellipse 90% 88% at 20% 144%, #9c624d 98%, transparent 100%),
+    radial-gradient(ellipse 94% 88% at 100% 155%, #754852 98%, transparent 100%),
+    linear-gradient(160deg, #22283f, #524057);
+  border-bottom: 1px solid #b88d68;
+}
+.night-hero p { color: #ead0a8; letter-spacing: .08em; }
+.night-counters { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; }
+.night-counters span, .night-cargo { background: #181723d9; border: 1px solid #8d6d5c; padding: 4px 9px; border-radius: 7px; }
+.night-trail { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; padding: 14px 16px 4px; }
+.night-trail span { min-width: 0; padding: 3px 0; text-align: center; font-size: .85rem; border-radius: 5px; background: #4d4550; }
+.night-trail .visited { background: #9a744d; color: #fff8e7; }
+.night-trail .current { background: #ffe5ae; color: #342527; box-shadow: 0 0 9px #e9b36b; }
+.night-party, .night-roster, .night-actions { display: grid; gap: 9px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.night-party { padding: 12px 16px; }
+.night-party article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px;
+  background: #25283a;
+  border: 1px solid #50526a;
+  border-radius: 9px;
+}
+.night-party img { grid-row: span 2; }
+.night-party meter { width: 100%; accent-color: #b9cbd8; }
+.night-roster { margin: 12px 0; }
+.night-roster img { display: block; margin-bottom: 6px; }
+#night-dialog small { display: block; color: #decbbb; font-size: .875rem; }
+#night-dialog button {
+  text-align: left;
+  background: #292d40;
+  border: 1px solid #5e6179;
+  color: #fff0d8;
+  box-shadow: none;
+}
+#night-dialog button.primary, #night-dialog button.night-selected { background: #554232; border-color: #d3ab73; }
+.night-actions { margin-top: 10px; }
+.night-body { padding: 16px; }
+.night-body p { line-height: 1.55; }
+.night-enemy { margin-top: 10px; padding: 12px; border: 1px solid #78555d; border-radius: 9px; background: #2e2534; }
+.night-enemy p { color: #ffd1b8; }
+#night-dialog .night-cargo { margin: 0 16px; }
+.night-log { min-height: 1.6em; color: #e6c79e; }
+.night-back.wide { width: calc(100% - 32px); margin: 0 16px 16px; }
+button.night-entry { background: #33364a; border-color: #6d6476; color: #ffedcc; }
+
+.desert-stage {
+  position: relative;
+  margin: 5px 16px 0;
+  aspect-ratio: 3.25;
+  min-height: 147px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #a98472;
+  border-radius: 9px;
+  background: #4b364c url("desert-battlefield.webp") center 61% / cover no-repeat;
+}
+.desert-stage img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+.desert-fighter, .desert-foe {
+  position: absolute;
+  left: var(--position);
+  bottom: 9%;
+  translate: -50% 0;
+  width: 20%;
+  height: 74%;
+  filter: drop-shadow(2px 6px 4px #17101aa0);
+}
+.desert-fighter { z-index: 1; }
+.desert-fighter.silas { height: 80%; }
+.desert-fighter.timmy { width: 24%; }
+.desert-fighter.down, .desert-foe.down { opacity: .35; filter: grayscale(.85); }
+.desert-fighter.attacking { animation: desert-lunge .52s ease-out both; }
+.desert-fighter .desert-cast { position: absolute; inset: 0; opacity: 0; }
+.desert-fighter.attacking .desert-cast { animation: desert-cast .52s both; }
+.desert-fighter.attacking:has(.desert-cast) .desert-idle { animation: desert-idle .52s both; }
+.desert-foe { width: 25%; height: 77%; }
+.desert-foe.golem { width: 30%; height: 92%; }
+.desert-foe.beetle, .desert-foe.scorpion, .desert-foe.lizard { height: 61%; }
+.desert-foe.spirit { bottom: 15%; }
+.desert-foe span {
+  position: absolute; left: 50%; bottom: -7px; translate: -50% 0; white-space: nowrap;
+  padding: 1px 6px; border-radius: 4px; background: #281c30dd; color: #fff1d8; font-size: .78rem;
+}
+.charging .desert-foe:not(.down) img { animation: desert-charge .88s ease-in-out infinite alternate; }
+.desert-foe.struck img { animation: desert-recoil .3s .24s ease-out both; }
+.counterattack .desert-fighter:not(.down) { filter: drop-shadow(0 0 7px #c1584b); }
+.desert-intent, .desert-interrupt, .desert-damage { position: absolute; top: 7%; z-index: 4; }
+.desert-intent, .desert-interrupt { padding: 2px 9px; border-radius: 5px; background: #382435ed; font-weight: 700; }
+.desert-intent { right: 6%; color: #f9cc95; }
+.desert-interrupt { left: var(--to); top: 10%; translate: -50% 0; color: #ead0ff; animation: desert-label .52s both; white-space: nowrap; }
+.desert-damage {
+  top: 34%; left: var(--to); translate: -50% 0;
+  color: #fff1cb; font-weight: 900; font-size: 1.3rem; text-shadow: 0 1px 4px #180f1a;
+  animation: desert-damage .65s both;
+}
+.desert-projectile, .desert-impact, .desert-seal { position: absolute; opacity: 0; pointer-events: none; z-index: 3; }
+.desert-projectile {
+  top: 46%; left: var(--from); width: 13%; height: 12%; translate: -82% -50%;
+  background: linear-gradient(90deg, transparent, #71caf4 50%, #f0fbff);
+  clip-path: polygon(0 47%, 65% 34%, 76% 3%, 100% 50%, 76% 96%, 65% 65%, 0 54%);
+  filter: drop-shadow(0 0 7px #a6e2ff);
+  animation: desert-flight .32s .06s linear both;
+}
+.desert-projectile.curse { background: linear-gradient(90deg, transparent, #bd55fc 52%, #f7dfff 88%); }
+.desert-projectile.strike { background: linear-gradient(90deg, transparent, #ef9b45 60%, #ffedc6); }
+.desert-projectile.wall {
+  top: 38%; width: 11%; height: 42%; translate: 0 0;
+  background: linear-gradient(120deg, #def5ff, #5b9ed7c0, #c6efff);
+  clip-path: polygon(5% 100%, 9% 38%, 29% 10%, 49% 28%, 72% 0, 91% 37%, 96% 100%);
+  animation: desert-ring .48s both;
+}
+.desert-impact {
+  top: 45%; left: var(--to); translate: -50% -50%; width: 16%; aspect-ratio: 1;
+  background: radial-gradient(closest-side, #effaff, #83caff 35%, transparent 82%);
+  clip-path: polygon(50% 0, 57% 40%, 93% 18%, 65% 45%, 100% 56%, 62% 59%, 77% 95%, 53% 69%, 30% 100%, 41% 63%, 0 66%, 36% 49%, 9% 23%, 44% 39%);
+  animation: desert-ring .3s .29s both;
+}
+.desert-impact.curse { background: radial-gradient(closest-side, #fff1ff, #c97bf7 45%, transparent 81%); }
+.desert-impact.strike, .desert-impact.wall { background: radial-gradient(closest-side, #fff4d8, #f4b47e 43%, transparent 80%); }
+.desert-seal {
+  left: var(--to); bottom: 10%; translate: -50% 0; width: 24%; height: 19%; border-radius: 50%;
+  border: 2px solid #f3b8ff; background: radial-gradient(ellipse, #8f5bc72c 48%, #d18cf589 50%, transparent 56%);
+  box-shadow: inset 0 0 12px #c351ec, 0 0 13px #d577ff; animation: desert-ring .62s .22s both;
+}
+@keyframes desert-flight { 0% {opacity:0;left:var(--from)} 20% {opacity:1} 91% {opacity:1} 100% {opacity:0;left:var(--to)} }
+@keyframes desert-ring { from {transform:scale(.45);opacity:0} 38% {opacity:1} to {transform:scale(1.22);opacity:0} }
+@keyframes desert-cast { 0%, 6%, 100% {opacity:0} 12%, 74% {opacity:1} }
+@keyframes desert-idle { 0%, 6%, 100% {opacity:1} 12%, 74% {opacity:0} }
+@keyframes desert-lunge { 40% { transform: translateX(12%); } }
+@keyframes desert-recoil { 40% { transform: translateX(5%) rotate(3deg); filter: brightness(1.55); } }
+@keyframes desert-charge { to { filter: brightness(1.45) drop-shadow(0 0 7px #efa05c); } }
+@keyframes desert-label { from {opacity:0} 42% {opacity:1} }
+@keyframes desert-damage { 0%, 26% {opacity:0} 45% {opacity:1} 100% {opacity:0;transform:translateY(-18px)} }
+@media (max-width: 520px) {
+  .desert-stage { margin-inline: 9px; }
+  .desert-foe span, .desert-intent, .desert-interrupt { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desert-stage * { animation: none !important; }
+  .desert-stage .desert-projectile, .desert-stage .desert-cast { display: none; }
+  .desert-stage .desert-impact, .desert-stage .desert-seal { opacity: .65; }
+}
+
+.desert-return {
+  position: absolute;
+  z-index: 3;
+  top: 53%;
+  left: var(--enemy-from);
+  opacity: 0;
+  width: 7%;
+  height: 11%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff2b5, #f5a448 40%, #ab5532 70%, transparent 75%);
+  animation: desert-enemy-flight .34s var(--beat) both;
+}
+.desert-return.bolt { background: radial-gradient(ellipse, #efffc2, #afd670 39%, #597e4b 69%, transparent 75%); }
+.desert-return.smash { top: 75%; width: 13%; height: 20%; border: 2px solid #ffd095; background: #db905450; }
+@keyframes desert-enemy-flight {
+  0% { left: var(--enemy-from); opacity: 0; }
+  21%, 87% { opacity: 1; }
+  100% { left: var(--victim); opacity: 0; }
+}

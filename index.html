@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="给鼹鼠屋的伙伴排班，开店赚钱，把两张桌的小餐厅慢慢做大。">
+<title>鼹鼠屋餐厅</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="menu.css">
+<script src="night.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span><div><h1>鼹鼠屋餐厅</h1><small>MOLE HOUSE CAFÉ</small></div></div>
+  <div id="stats" class="stats"></div>
+</header>
+<div class="game">
+  <div class="playfield">
+  <section class="floor" aria-label="餐厅场景">
+    <img id="room" src="cafe.webp" alt="带星星灯、木制圆桌和苔绿柜台的鼹鼠屋餐厅">
+    <img id="kitchen" src="kitchen.webp" alt="餐厅升级后解锁的独立厨房" hidden>
+    <img id="courtyard" src="courtyard.webp" alt="餐厅外星灯照亮的庭院" hidden>
+    <div id="outside-stage" class="stage" aria-label="店外等位区" hidden>
+      <div id="outside-queue" class="outside-queue"></div>
+    </div>
+    <nav class="scene-switch" aria-label="场景">
+      <button id="view-interior" data-action="view-interior" type="button" aria-pressed="true">大厅</button>
+      <button id="view-exterior" data-action="view-exterior" type="button" aria-pressed="false">店外庭院</button>
+      <button id="view-kitchen" data-action="view-kitchen" type="button" aria-pressed="false" hidden>厨房</button>
+    </nav>
+    <div class="scene-heading"><span id="phase"></span><span id="capacity"></span></div>
+    <div id="stage" class="stage" aria-label="员工与工位">
+      <div id="warmer" class="pickup-counter hot-counter" hidden>
+        <div class="heat-hood" aria-hidden="true"></div>
+        <div id="hot-dishes" class="pickup-dishes"></div><strong id="hot-title">热菜取餐点</strong>
+      </div>
+      <div id="cold-counter" class="pickup-counter cold-counter" hidden>
+        <div id="cold-dishes" class="pickup-dishes"></div><strong>冷餐取餐点</strong>
+      </div>
+      <div id="prep-rack" class="prep-rack" hidden>备菜架</div>
+      <div id="table-furniture" aria-hidden="true"></div>
+      <div class="hall-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="burners" class="burners"></div>
+      <div id="table-tags"></div>
+      <div id="hall-queue" class="hall-queue" hidden></div>
+      <div id="actors"></div>
+      <div id="speech" class="speech" hidden></div>
+    </div>
+    <details id="hall-orders" class="hall-orders" open hidden>
+      <summary id="hall-order-title">订单</summary>
+      <div id="hall-order-list" class="hall-order-list"></div>
+    </details>
+    <div class="floor-foot"><div id="notice" role="status"></div></div>
+  </section>
+    <nav id="desk-tools" class="desk-tools" aria-label="餐厅管理"></nav>
+  </div>
+  <section id="panel" class="panel" aria-label="经营面板"></section>
+</div>
+</main>
+<dialog id="today-menu" aria-labelledby="menu-title"></dialog>
+<dialog id="dialog" aria-label="餐厅管理"></dialog>
+<dialog id="settlement" aria-labelledby="settlement-title"></dialog>
+<dialog id="night-dialog" aria-label="夜间探索"></dialog>
+</body>
+</html>
